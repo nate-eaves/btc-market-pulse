@@ -19,10 +19,22 @@ def compact(markets):
     return [{key: market.get(key) for key in keys} for market in markets]
 
 
+active = compact(fetch("open"))
+settled = compact(fetch("settled"))
+try:
+    with open("kalshi-data.json", encoding="utf-8") as current_file:
+        current = json.load(current_file)
+except FileNotFoundError:
+    current = {}
+
+if current.get("active") == active and current.get("settled") == settled:
+    print("Kalshi markets are unchanged; skipping the Pages commit")
+    raise SystemExit(0)
+
 snapshot = {
     "updated_at": datetime.now(timezone.utc).isoformat(),
-    "active": compact(fetch("open")),
-    "settled": compact(fetch("settled")),
+    "active": active,
+    "settled": settled,
 }
 
 with open("kalshi-data.json", "w", encoding="utf-8") as output:
