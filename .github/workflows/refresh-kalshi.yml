@@ -6,7 +6,7 @@ on:
       - '.github/workflows/refresh-kalshi.yml'
       - 'tools/update-kalshi-snapshot.py'
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '2/6 * * * *'
   workflow_dispatch:
 
 permissions:
