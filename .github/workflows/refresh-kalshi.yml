@@ -6,7 +6,7 @@ on:
       - '.github/workflows/refresh-kalshi.yml'
       - 'tools/update-kalshi-snapshot.py'
   schedule:
-    - cron: '2,8,14,20,26,32,38,44,50,56 * * * *'
+    - cron: '2,7,12,17,22,27,32,37,42,47,52,57 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -15,6 +15,7 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Fetch public BTC 15-minute markets
@@ -30,4 +31,3 @@ jobs:
             git commit -m "Refresh public Kalshi market snapshot"
             git push
           fi
-
